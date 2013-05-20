@@ -1,0 +1,1 @@
+Welcome to the passport-azure-ad wiki!

@@ -431,9 +431,17 @@ In this code snippet, the app.get() method takes any request that the web applic
 
 If you'd like to dive in to Passport.js functionality, see http://passportjs.org/ or the Passport.js documentation on GitHub.
 
+### Step 5: Add Account Route to the app.js file
+
+Add a route that invokes a more detailed view of the logged in user if the "/account" route is called in a browser. You can add this after all the routes above in your app.js file:
+
+	app.get('/account', ensureAuthenticated, function(req, res){
+	res.render('account', { user:req.user });
+	});
 
 
-### Step 4: Provide the authentication callback 
+
+### Step 6: Provide the authentication callback 
 
 In this step, you provide a route that corresponds to the `path` configuration parameter that's passed to the strategy. Insert this code after the routes that you added in the previous step.
 
@@ -448,7 +456,7 @@ In this step, you provide a route that corresponds to the `path` configuration p
 	});	
 
     
-### Step 5: Add Some Helper Methods to app.js for persistent logins
+### Step 7: Add Some Helper Methods to app.js for persistent logins
 
 We don't yet have any way of determining if the user is authenticated or needs to be redirected to the Windows Azure AD platform to sign in. So, we need to write some code that records the state when the user is logged in and provides a way to query that state. The following code provides that functionality for us.
 
@@ -486,7 +494,7 @@ Add the following to the end of your app.js file:
     
     });
 
-### Step 6: Add the code to invoke the Passport.js module
+### Step 8: Add the code to invoke the Passport.js module
 
 Finally, we add the code that does the work of calling the Passport.js module and doing some work. The work we choose to do is store the profile in the token returned by Windows Azure AD so that we can use it later to display to the signed in user.
 
@@ -657,6 +665,9 @@ You now have what is required in app.js to run the application with WebSSO
 		});
 	});
 
+	app.get('/account', ensureAuthenticated, function(req, res){
+	res.render('account', { user:req.user });
+	});
 
 
 
@@ -744,7 +755,7 @@ You now have what is required in app.js to run the application with WebSSO
 	});
 	```
 	
-### Step 6: Create an index.ejs file
+### Step 9: Create an index.ejs file
 
 Express comes with Jade view engine by default, but we will use the ejs template engine instead. 
 
@@ -757,7 +768,7 @@ Change your directory to **azuread/views** and create an `index.ejs` file with t
 	<h2>Hello, <%= user.givenName %>.</h2>
 	<% } %>
 
-### Step 7: Create an account.ejs file to display the graph data
+### Step 10: Create an account.ejs file to display the graph data
 
 Change your directory to **azuread/views** and create an `account.ejs` file with the following:
 
@@ -771,7 +782,7 @@ Change your directory to **azuread/views** and create an `account.ejs` file with
 	<p>ID: <%= user.id %></p>
 	<p>nameID: <%= user.nameID %></p>
 
-### Step 8: Create a layout.ejs file
+### Step 11: Create a layout.ejs file
 
 While in the **azuread/views** create a `layout.ejs` file with the following information:
 
@@ -797,7 +808,7 @@ While in the **azuread/views** create a `layout.ejs` file with the following inf
 	</body>
 	</html>
 	
-### Step 8: Run the application locally
+### Step 12: Run the application locally
 
 To test the application on your local machine, perform the following steps:
 

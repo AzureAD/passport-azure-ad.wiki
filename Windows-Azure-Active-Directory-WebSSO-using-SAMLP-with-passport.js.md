@@ -228,7 +228,7 @@ With the two new dependencies, your app.js file at the top should look something
 	, routes = require('./routes')
 	, user = require('./routes/user')
 	, http = require('http')
-	, path = require('path')
+	, PATH = require('path')
 	, fs = require('fs')
 	, util = require('util')
 	, passport = require('passport')
@@ -341,7 +341,7 @@ Your app.js should look like this:
 		app.use(passport.initialize());
 		app.use(passport.session());
 		app.use(app.router);
-		app.use(express.static(path.join(__dirname, 'public')));
+		app.use(express.static(PATH.join(__dirname, 'public')));
 	});
 
 
@@ -564,7 +564,7 @@ You now have what is required in app.js to run the application with WebSSO
 		, routes = require('./routes')
 		, user = require('./routes/user')
 		, http = require('http')
-		, path = require('path')
+		, PATH = require('path')
 		, fs = require('fs')
 		, util = require('util')
 		, passport = require('passport')
@@ -601,7 +601,7 @@ You now have what is required in app.js to run the application with WebSSO
 		app.use(passport.initialize());
 		app.use(passport.session());
 		app.use(app.router);
-		app.use(express.static(path.join(__dirname, 'public')));
+		app.use(express.static(PATH.join(__dirname, 'public')));
 	});
 
 	app.configure('development', function(){

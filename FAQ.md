@@ -1,6 +1,6 @@
 ### Trouble shooting
 
-Please turn on the logging as follows. The logging message will tell you why authentication fails.
+Please turn on the logging as follows. 
 
 ```
 passport.use(new OIDCStrategy({
@@ -10,3 +10,5 @@ passport.use(new OIDCStrategy({
   }
 }
 ```
+
+If authentication fails for any reason, look for "authentication failed due to:" in the logs, it will tell us the problem. 
